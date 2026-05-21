@@ -1,0 +1,457 @@
+/* Core Styling Configurations */
+:root {
+    --bg-dark: #0d0d0d;
+    --card-dark: #141414;
+    --gold: #d4af37;
+    --gold-hover: #f3e5ab;
+    --text-light: #ffffff;
+    --text-muted: #aaaaaa;
+    --border-color: #262626;
+    
+    /* OPay Native Brand Token Colors */
+    --opay-green: #00b87c;
+    --opay-green-hover: #009665;
+    --opay-bg: #f8f9fa;
+    --opay-text: #111111;
+    --opay-border: #e9ecef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* Luxury Typography Styles */
+.brand-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+.brand-logo-sm {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+.brand-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Premium Button Component */
+.btn-premium {
+    background: linear-gradient(135deg, #b8860b 0%, var(--gold) 100%);
+    color: #000;
+    border: none;
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+.btn-premium:hover:not(.disabled) {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-hover) 100%);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+.btn-premium.disabled {
+    background: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* Auth Screens Layout */
+.auth-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+    padding: 20px;
+}
+.login-card {
+    background-color: var(--card-dark);
+    padding: 50px 40px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+.input-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+.input-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.input-group input {
+    width: 100%;
+    background-color: #1a1a1a;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border-radius: 2px;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+/* Catalog Interface Layout */
+.app-container {
+    min-height: 100vh;
+    padding-bottom: 120px;
+}
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(13, 13, 13, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-text:hover { color: #fff; }
+
+.catalog-wrapper {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.welcome-banner {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.welcome-banner h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+.welcome-banner p {
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+/* Service Grid with Responsive Image Frames */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+.service-card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+.service-card.selected {
+    border: 2px solid var(--gold);
+    background-color: #1a1710;
+}
+.card-img-frame {
+    height: 240px;
+    overflow: hidden;
+    background-color: #222;
+}
+.card-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: grayscale(20%);
+}
+.service-card:hover .card-img-frame img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+.card-details {
+    padding: 25px;
+}
+.category {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 8px;
+}
+.service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    min-height: 44px;
+}
+.price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Fixed Bottom Checkout Interface Bar */
+.checkout-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #141414;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    z-index: 99;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+}
+.checkout-info .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+.checkout-info .amount {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+/* MODERN FULL-WINDOW OPAY CHECKOUT TERMINAL MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+.opay-container {
+    background-color: var(--opay-bg);
+    color: var(--opay-text);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.opay-header {
+    background-color: #ffffff;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--opay-border);
+}
+.opay-logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.opay-icon {
+    background-color: var(--opay-green);
+    color: white;
+    font-weight: 800;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.1rem;
+}
+.opay-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #111;
+}
+.opay-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #999;
+    cursor: pointer;
+}
+.opay-close-btn:hover { color: #333; }
+
+.opay-bill-card {
+    background-color: #ffffff;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--opay-border);
+}
+.merchant-name {
+    font-size: 0.75rem;
+    color: #666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.opay-bill-card h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 12px;
+}
+.order-slug {
+    font-size: 0.85rem;
+    color: #555;
+    border-top: 1px dashed var(--opay-border);
+    padding-top: 10px;
+}
+
+.opay-instruction {
+    padding: 0 20px;
+}
+.instruction-lead {
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+.account-details-box {
+    background-color: #f1f3f5;
+    border-radius: 8px;
+    padding: 16px;
+}
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.detail-row:last-child { margin-bottom: 0; }
+.detail-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+.detail-value {
+    font-size: 0.95rem;
+    color: #111;
+    font-weight: 600;
+}
+.text-opay { color: var(--opay-green); }
+
+/* Receipt Upload Component Zone Layout */
+.opay-upload-section {
+    padding: 20px;
+}
+.upload-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+.file-upload-zone {
+    background-color: #ffffff;
+    border: 2px dashed #ced4da;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.file-upload-zone.dragover {
+    border-color: var(--opay-green);
+    background-color: #f0fbf7;
+}
+.upload-trigger-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.85rem;
+}
+.upload-trigger-btn:hover { color: var(--opay-green); }
+.upload-svg { stroke: #666; }
+.upload-trigger-btn:hover .upload-svg { stroke: var(--opay-green); }
+.file-feedback-text {
+    font-size: 0.85rem;
+    color: var(--opay-green);
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.opay-submit-btn {
+    width: calc(100% - 40px);
+    margin: 0 20px 24px 20px;
+    background-color: var(--opay-green);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.opay-submit-btn:hover:not(.disabled) { background-color: var(--opay-green-hover); }
+.opay-submit-btn.disabled {
+    background-color: #cccccc;
+    color: #888888;
+    cursor: not-allowed;
+}
+
+@media(max-width: 768px) {
+    .checkout-bar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding: 15px;
+    }
+    .btn-premium { width: 100%; }
+}
